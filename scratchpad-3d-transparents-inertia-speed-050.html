@@ -195,8 +195,7 @@ const endDrag = (e) => {
 };
 host.addEventListener('pointerup', endDrag);
 host.addEventListener('pointercancel', endDrag);
-host.addEventListener('lostpointercapture', endDrag);
-
+host.addEventListener('lostpointercapture', (e) => { if (e.target === host) endDrag(e); });
 const resize = () => {
   const w = Math.max(1, host.clientWidth);
   const h = Math.max(1, host.clientHeight);
